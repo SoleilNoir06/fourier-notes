@@ -27,7 +27,7 @@ Puisque le nombre complexe $z$ est composé de deux valeurs, on peut le placer d
 Le complexe $z = a + ib$ devient alors simplement un point de coordonnées $(a, b)$.
 
 
-![[Plan complexe - original.png|500]]
+![[Plan complexe.png|500]]
 
 ---
 # L'addition complexe
