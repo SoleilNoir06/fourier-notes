@@ -1,4 +1,6 @@
 
+🌐 [[Explanation|English]]
+
 > [!abstract] Le projet en une phrase
 > Ce programme redessine une forme fermée à l'aide d'une chaîne de cercles en rotation, les **épicycles**. La taille, l'angle de départ et la vitesse de chaque cercle sont calculés par la **transformée de Fourier discrète** (DFT).
 

@@ -1,3 +1,6 @@
+🌐 [[Analysis (the DFT)|English]]
+
+---
 # Le principe de base
 
 Le but de la DFT est de partir d'un dessin statique et de calculer le coefficient complexe pour chaque engrenage. 

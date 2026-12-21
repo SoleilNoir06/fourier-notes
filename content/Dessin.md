@@ -1,3 +1,6 @@
+🌐 [[Drawing|English]]
+
+---
 # La formule finale de la Série de Fourier Discrète
 
 L'analyse est terminée, on passe au dessin. On réutilise tous nos coefficients $c_{n}$ (calculés par la DFT) et on relance le temps t:

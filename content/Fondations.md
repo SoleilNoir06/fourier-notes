@@ -1,3 +1,6 @@
+🌐 [[Foundations|English]]
+
+---
 # La définition stricte de $i$
 
 Nous savons que le carré d'un réel quelconque donnera toujours un résultat positif ou nul. Par exemple :

@@ -1,4 +1,6 @@
 
+🌐 [[C++ Program|English]]
+
 > [!abstract] En bref
 > Un programme interactif qui dessine en temps réel une courbe paramétrée ou un dessin SVG à l'aide d'épicycles, en suivant pas à pas les notes de ce coffre.
 > Code source : [Fourier-series sur GitHub](https://github.com/soleilnoir06/Fourier-series)

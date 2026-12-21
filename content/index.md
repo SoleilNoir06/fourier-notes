@@ -2,6 +2,9 @@
 title: Analyse de Fourier par épicycles
 ---
 
+🌐 [[en/index|English]]
+
+---
 # 1. [[Explicatif]]
 
 # 2. [[Fondations|Les fondations : les nombres complexes en 2D]]

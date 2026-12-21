@@ -1,3 +1,6 @@
+🌐 [[Engine|English]]
+
+---
 # L'équation fondamentale
 
 Il s'agit de l'une des équations les plus puissantes et célèbres des mathématiques. Elle crée un pont direct entre l'algèbre et la géométrie pure.

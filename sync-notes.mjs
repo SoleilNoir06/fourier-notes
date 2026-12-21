@@ -10,6 +10,12 @@ if (!vault || !fs.existsSync(path.join(vault, ".obsidian"))) {
   process.exit(1)
 }
 const out = "content"
+// Tables des matières du coffre -> pages d'accueil du site (une par langue)
+const homes = [
+  { from: "_Table des matières", to: "index", title: "Analyse de Fourier par épicycles" },
+  { from: "en/_Table of contents", to: "en/index", title: "Fourier Analysis with Epicycles" },
+]
+
 fs.rmSync(out, { recursive: true, force: true })
 fs.cpSync(vault, out, { recursive: true, filter: (src) => !path.basename(src).startsWith(".") })
 
@@ -20,13 +26,15 @@ for (const file of fs.readdirSync(out, { recursive: true })) {
   let s = fs.readFileSync(p, "utf8")
   s = s.replace(/^\s*---\r?\n(?=#)/, "") // trait horizontal en tête : Quartz le prendrait pour des métadonnées
   s = s.replace(new RegExp(`^# ${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\r?\\n`), "") // titre déjà affiché par Quartz
+  for (const h of homes) s = s.replaceAll(`[[${path.basename(h.from)}`, `[[${h.to}`)
   fs.writeFileSync(p, s)
 }
 
-const toc = path.join(out, "_Table des matières.md")
-if (fs.existsSync(toc)) {
-  const body = fs.readFileSync(toc, "utf8")
-  fs.writeFileSync(path.join(out, "index.md"), `---\ntitle: Analyse de Fourier par épicycles\n---\n\n${body.trimStart()}`)
-  fs.rmSync(toc)
+for (const h of homes) {
+  const src = path.join(out, `${h.from}.md`)
+  if (!fs.existsSync(src)) continue
+  const body = fs.readFileSync(src, "utf8")
+  fs.writeFileSync(path.join(out, `${h.to}.md`), `---\ntitle: ${h.title}\n---\n\n${body.trimStart()}`)
+  fs.rmSync(src)
 }
 console.log("Notes copiées dans content/")
