@@ -44,7 +44,7 @@ $$c_{n} = \frac{1}{N} \sum_{k=0}^{N-1} x_{k}\,\mathrm{e}^{-2i\pi \frac{kn}{N}}$$
 > $$f\left(\frac{k}{N}\right) = x_{k} \qquad \text{pour } k = 0, \dots, N-1$$
 > C'est la formule de la DFT inverse.
 
-**Entre deux points.** Seules les positions aux instants $\frac{k}{N}$ sont imposées. Comme $\mathrm{e}^{2i\pi (n-N)\frac{k}{N}} = \mathrm{e}^{2i\pi n\frac{k}{N}}$, on peut remplacer la fréquence $n$ par $n - N$ sans changer les points atteints. On choisit donc les fréquences centrées, de $-\frac{N}{2}$ à $\frac{N}{2} - 1$ : ce sont les cercles les plus lents possibles, ce qui évite que des cercles très rapides fassent onduler la courbe entre deux points.
+**Entre deux points.** Seules les positions aux instants $\frac{k}{N}$ sont imposées. Comme $\mathrm{e}^{2i\pi (n-N)\frac{k}{N}} = \mathrm{e}^{2i\pi n\frac{k}{N}}$, on peut remplacer la fréquence $n$ par $n - N$ sans changer les points atteints. On choisit donc les fréquences centrées, avec $-\frac{N}{2} < n \leq \frac{N}{2}$ : ce sont les cercles les plus lents possibles, ce qui évite que des cercles très rapides fassent onduler la courbe entre deux points.
 
 **Avec moins de cercles.** Si on ne garde que certains cercles, l'erreur commise sur les points relevés vaut, d'après l'égalité de Parseval :
 

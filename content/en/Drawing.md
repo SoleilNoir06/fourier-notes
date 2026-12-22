@@ -4,13 +4,26 @@
 # The final Discrete Fourier Series formula
 
 The analysis is done; now we draw. We reuse all our coefficients $c_{n}$ (computed by the DFT) and let time $t$ run again:
-$$f(t) = \sum_{n=0}^{N-1}c_{n}\mathrm{e}^{2i\pi nt}$$
+$$f(t) = \sum_{-N/2 \,<\, n \,\leq\, N/2} c_{n}\mathrm{e}^{2i\pi nt}$$
 where:
 - $f(t)$: the final end point (the exact coordinate of the drawing at time $t$).
-- $c_{n}$: the complex coefficient (the radius and starting angle of gear $n$).
+- $n$: the frequency of the gear, centered around $0$ (negative for clockwise).
+- $c_{n}$: the complex coefficient (the radius and starting angle of gear $n$). For $n < 0$, it is the coefficient $c_{n+N}$ computed by the DFT.
 - $\mathrm{e}^{2i\pi nt}$: the engine that turns gear $n$.
 - $\sum$: the complex addition of all the gears.
 - $t$: the passing time.
+
+## An adapted synthesis formula
+
+The basic synthesis formula, the inverse DFT, runs $n$ from $0$ to $N-1$:
+$$f(t) = \sum_{n=0}^{N-1}c_{n}\mathrm{e}^{2i\pi nt}$$
+It passes exactly through the $N$ points of the drawing, at times $t = \frac{k}{N}$. But between two points, the high frequencies spin the circles very fast and the trace goes all over the place.
+
+So the program does not use this formula as is: each frequency $n > \frac{N}{2}$ is replaced by $n - N$. At times $\frac{k}{N}$, nothing changes, since:
+$$\mathrm{e}^{2i\pi (n-N)\frac{k}{N}} = \mathrm{e}^{2i\pi n\frac{k}{N}}\,\mathrm{e}^{-2i\pi k} = \mathrm{e}^{2i\pi n\frac{k}{N}}$$
+Between two points, however, this gives the slowest possible circles, and therefore a smooth trace. These are the negative frequencies from the [[Engine]] note, which rotate clockwise.
+
+In the code, this adaptation is a single line (see [[C++ Program]]): `if (k > N / 2) freq = k - N;`
 
 ---
 # How it works visually, the chaining algorithm

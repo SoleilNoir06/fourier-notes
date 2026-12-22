@@ -44,7 +44,7 @@ $$c_{n} = \frac{1}{N} \sum_{k=0}^{N-1} x_{k}\,\mathrm{e}^{-2i\pi \frac{kn}{N}}$$
 > $$f\left(\frac{k}{N}\right) = x_{k} \qquad \text{for } k = 0, \dots, N-1$$
 > This is the inverse DFT formula.
 
-**Between two points.** Only the positions at times $\frac{k}{N}$ are fixed. Since $\mathrm{e}^{2i\pi (n-N)\frac{k}{N}} = \mathrm{e}^{2i\pi n\frac{k}{N}}$, frequency $n$ can be replaced by $n - N$ without changing the points reached. So we choose centered frequencies, from $-\frac{N}{2}$ to $\frac{N}{2} - 1$: these are the slowest possible circles, which keeps very fast circles from making the curve wiggle between two points.
+**Between two points.** Only the positions at times $\frac{k}{N}$ are fixed. Since $\mathrm{e}^{2i\pi (n-N)\frac{k}{N}} = \mathrm{e}^{2i\pi n\frac{k}{N}}$, frequency $n$ can be replaced by $n - N$ without changing the points reached. So we choose centered frequencies, with $-\frac{N}{2} < n \leq \frac{N}{2}$: these are the slowest possible circles, which keeps very fast circles from making the curve wiggle between two points.
 
 **With fewer circles.** If only some of the circles are kept, the error on the sampled points is, by Parseval's identity:
 
