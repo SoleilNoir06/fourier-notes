@@ -21,7 +21,7 @@ Now imagine that the angle $\theta$ is not fixed, but is instead the passing tim
 $$\mathrm{e}^{it} = \cos t + i\sin t$$
 
 where:
-- $t$: time, $[t] = s$
+- $t$: time, $[t] = \mathrm{s}$
 
 This way, as time passes, the angle keeps growing. The point goes around the circle continuously. We have our first rotating epicycle.
 
@@ -34,7 +34,7 @@ This way, as time passes, the angle keeps growing. The point goes around the cir
 To have full control over the animation, we add two key elements to our time engine: the constant $2\pi$ and the variable $n$. This finally gives:
 $$\mathrm{e}^{2i\pi nt}$$
 ### Role of $2\pi$
-- 1 full turn around the unit circle $\implies$ an angle of $2\pi \ rad$.
+- 1 full turn around the unit circle $\implies$ an angle of $2\pi\ \mathrm{rad}$.
 This makes one unit of time (1 s, for example) correspond exactly to 1 turn.
 
 ### Role of $n$
